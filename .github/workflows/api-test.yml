@@ -1,0 +1,48 @@
+name: API Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:        # 支持手动点按钮运行
+
+jobs:
+  api-test:
+    runs-on: ubuntu-latest
+
+    env:
+      # 被测服务地址与测试账号，通过环境变量注入
+      # 真实项目里密码应放 Settings → Secrets，这里用练习账号所以直接写
+      API_BASE_URL: http://120.26.105.183/api
+      API_USERNAME: cheng
+      API_PASSWORD: "123456"
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 探测被测服务是否可达
+        run: |
+          echo "目标: $API_BASE_URL/ping"
+          curl -fsS --max-time 15 --retry 2 "$API_BASE_URL/ping"
+
+      - name: 运行接口用例
+        run: pytest -v
+
+      - name: 上传测试报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: report.html
+          if-no-files-found: warn
