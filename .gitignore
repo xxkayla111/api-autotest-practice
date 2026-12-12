@@ -1,0 +1,15 @@
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 测试产物
+report.html
+*.log
+
+# 真实配置（含服务器地址与账号，不入库）
+config.ini

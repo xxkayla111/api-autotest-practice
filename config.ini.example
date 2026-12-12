@@ -1,0 +1,8 @@
+[env]
+# 被测服务地址，例如 http://你的服务器IP/api
+base_url = http://127.0.0.1:5000
+
+[account]
+# 登录用例使用的账号
+username = your_username
+password = your_password
